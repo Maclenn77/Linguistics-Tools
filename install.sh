@@ -53,13 +53,9 @@ info "Audacity installed."
 
 # ── 2. Praat ──────────────────────────────────────────────────────────────────
 section "2/11 · Praat (latest binary)"
-PRAAT_URL="https://github.com/praat/praat/releases/latest/download/praat_linux-intel64.tar.gz"
-TMP=$(mktemp -d)
-wget -q --show-progress -O "$TMP/praat.tar.gz" "$PRAAT_URL"
-tar -xzf "$TMP/praat.tar.gz" -C "$TMP"
-sudo mv "$TMP/praat" /usr/local/bin/praat && sudo chmod +x /usr/local/bin/praat
-rm -rf "$TMP"
-info "Praat → /usr/local/bin/praat"
+sudo apt-get install -y praat
+info "Praat installed ($(apt-cache policy praat | grep Installed | awk '{print $2}'))."
+note "For the very latest upstream build: https://www.fon.hum.uva.nl/praat/download_linux.html"
 
 # ── 3. ELAN ───────────────────────────────────────────────────────────────────
 section "3/11 · ELAN 7.0"
