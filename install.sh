@@ -39,7 +39,7 @@ sudo apt-get install -y \
   default-jre default-jdk openjdk-11-jdk \
   gdebi-core software-properties-common \
   dirmngr gnupg apt-transport-https ca-certificates \
-  libgtk-3-0 libasound2 libpulse0 \
+  libgtk-3-0 libpulse0 \
   libopenfst-dev \
   python3 python3-pip python3-venv swig cmake \
   ibus ibus-table \
@@ -47,6 +47,9 @@ sudo apt-get install -y \
   fonts-linux-libertine fonts-dejavu \
   unzip
 
+# libasound2 was renamed to libasound2t64 in Ubuntu 24.04 / Linux Mint 22
+# Install whichever name is available
+sudo apt-get install -y libasound2t64 2>/dev/null || sudo apt-get install -y libasound2 2>/dev/null || true
 # ── 1. Audacity ───────────────────────────────────────────────────────────────
 section "1/11 · Audacity"
 sudo apt-get install -y audacity
