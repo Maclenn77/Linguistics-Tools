@@ -39,17 +39,13 @@ sudo apt-get install -y \
   default-jre default-jdk openjdk-11-jdk \
   gdebi-core software-properties-common \
   dirmngr gnupg apt-transport-https ca-certificates \
-  libgtk-3-0 libpulse0 \
-  libopenfst-dev \
+  libgtk-3-0t64 libasound2t64 libpulse0 libfst-dev \
   python3 python3-pip python3-venv swig cmake \
   ibus ibus-table \
   fonts-sil-doulos fonts-sil-charis \
-  fonts-linux-libertine fonts-dejavu \
+  fonts-linuxlibertine fonts-dejavu \
   unzip
 
-# libasound2 was renamed to libasound2t64 in Ubuntu 24.04 / Linux Mint 22
-# Install whichever name is available
-sudo apt-get install -y libasound2t64 2>/dev/null || sudo apt-get install -y libasound2 2>/dev/null || true
 # ── 1. Audacity ───────────────────────────────────────────────────────────────
 section "1/11 · Audacity"
 sudo apt-get install -y audacity
@@ -95,7 +91,7 @@ sudo apt-get install -y transcriber 2>/dev/null || \
 
 # ── 5. Phonetisaurus ──────────────────────────────────────────────────────────
 section "5/11 · Phonetisaurus (compile from source ~5 min)"
-sudo apt-get install -y libfst-dev 2>/dev/null || sudo apt-get install -y libopenfst-dev
+sudo apt-get install -y libfst-dev
 TMP=$(mktemp -d)
 git clone https://github.com/AdolfVonKleist/Phonetisaurus.git "$TMP/Phonetisaurus"
 cd "$TMP/Phonetisaurus" && ./configure && make -j"$(nproc)" && sudo make install
@@ -244,7 +240,6 @@ info "IPA fonts installed: SIL Doulos, SIL Charis, Linux Libertine, DejaVu Sans"
 
 info "Installing IBus IPA keyboard..."
 sudo apt-get install -y ibus-table-ipa-x-sampa 2>/dev/null || \
-  sudo apt-get install -y ibus-table-others 2>/dev/null || \
   warn "IBus IPA table not found. Install manually or use https://ipa.typeit.org"
 
 # Set IBus as system input method
